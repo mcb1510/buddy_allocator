@@ -1,0 +1,17 @@
+{
+    "configurations": [
+        {
+            "name": "Onyx-GCC",
+            "includePath": [
+                "/usr/include",
+                "/usr/local/include",
+                "${workspaceFolder}"
+            ],
+            "defines": [],
+            "compilerPath": "/home/MIGUELCARRASCOBE/cs452-hw2/.vscode/c_cpp_properties.json",
+            "cStandard": "c11",
+            "intelliSenseMode": "linux-gcc-x64"
+        }
+    ],
+    "version": 4
+}

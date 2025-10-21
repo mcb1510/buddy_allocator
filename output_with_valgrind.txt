@@ -1,0 +1,163 @@
+==1037815== Memcheck, a memory error detector
+==1037815== Copyright (C) 2002-2024, and GNU GPL'd, by Julian Seward et al.
+==1037815== Using Valgrind-3.24.0 and LibVEX; rerun with -h for copyright info
+==1037815== Command: ./test
+==1037815== 
+Starting Buddy Allocator Tests
+- - - TEST 1: Basic Allocation - - -
+ Allocator creation
+ 16-byte allocation
+ 32-byte allocation
+ 64-byte allocation
+ 128-byte allocation
+ Size query 16
+ Size query 32
+ Size query 64
+ Size query 128
+ Oversized allocation (2048 bytes should fail)
+After freeing all blocks:
+Allocator Info:
+Pool Address: 0x485b000
+Pool Size: 1024 bytes
+Min Block Size: 2^4 bytes
+Max Block Size: 2^10 bytes
+Free Lists:
+List for 2^4: 
+List for 2^5: 
+List for 2^6: 
+List for 2^7: 
+List for 2^8: 
+List for 2^9: 
+List for 2^10: 0x485b000 
+Bitmaps:
+Bitmap for 2^4 blocks:
+00 00 00 00
+Bitmap for 2^5 blocks:
+00 00
+Bitmap for 2^6 blocks:
+00
+Bitmap for 2^7 blocks:
+00
+Bitmap for 2^8 blocks:
+00
+Bitmap for 2^9 blocks:
+00
+Bitmap for 2^10 blocks:
+00
+ Allocator cleanup
+
+- - - TEST 2: Buddy Coalescing - - -
+
+- - - 2-Block Coalescing - - -
+Allocated buddies: a=0x485b000, b=0x485b010
+ 2-block coalescing
+Original a=0x485b000, Combined=0x485b000
+
+- - - 4-Block Chain Coalescing - - -
+Block 0: 0x485b000
+Block 1: 0x485b010
+Block 2: 0x485b020
+Block 3: 0x485b030
+ 4-block coalescing
+Original blocks[0]=0x485b000, Big block=0x485b000
+
+- - - Selective Coalescing - - -
+Allocated: x=0x485b000, y=0x485b010
+ No coalescing with allocated buddy
+x=0x485b000, z (32-byte)=0x485b020
+- - - TEST 3: Multiple Allocators - - -
+ Multiple allocator creation
+ Allocations from different allocators
+ Size queries from correct allocators
+- - - TEST 4: Edge Cases & Error Handling - - -
+ Zero-size allocation
+ Zero-size gives minimum size
+ Oversized allocation fails
+ Double free safety
+ Invalid pointer size query
+
+--- Pool Exhaustion Test ---
+Successfully allocated 16 blocks
+ Pool exhaustion handling
+
+After freeing all allocated blocks:
+Allocator Info:
+Pool Address: 0x485b000
+Pool Size: 256 bytes
+Min Block Size: 2^4 bytes
+Max Block Size: 2^8 bytes
+Free Lists:
+List for 2^4: 
+List for 2^5: 
+List for 2^6: 
+List for 2^7: 
+List for 2^8: 0x485b000 
+Bitmaps:
+Bitmap for 2^4 blocks:
+00
+Bitmap for 2^5 blocks:
+00
+Bitmap for 2^6 blocks:
+00
+Bitmap for 2^7 blocks:
+00
+Bitmap for 2^8 blocks:
+00
+
+- - - DEQUE TEST - - -
+Test1 - Put:
+Output = second first third
+
+Test2 - Get:
+got from head = second
+got from tail = third
+Final output = first
+
+Test3 - Ith:
+Deque = 1 2 3
+Head ith(0): 1
+Head ith(1): 2
+Head ith(2): 3
+Length deque = 3
+
+Tail ith(0): 3
+Tail ith(1): 2
+Tail ith(2): 1
+Length deque = 3
+
+Test4 - Remove:
+Deque = 1 2 3
+Remove 1 from Head:
+Deque = 2 3
+Remove 3 from Tail:
+Element removed: 3
+Deque = 2
+Empty deque
+
+Test5 - Single Element:
+Single element deque: single
+Head ith(0): single
+Tail ith(0): single
+Length: 1
+Removed: single
+Length after removal: 0
+
+Test6 - multiple Elements:
+Length: 50
+Head: 0
+Tail: 49
+Middle: 25
+
+ Deque operations
+ FINAL RESULTS
+ Tests Passed: 24
+ Tests Failed: 0
+==1037815== 
+==1037815== HEAP SUMMARY:
+==1037815==     in use at exit: 0 bytes in 0 blocks
+==1037815==   total heap usage: 144 allocs, 144 frees, 11,576 bytes allocated
+==1037815== 
+==1037815== All heap blocks were freed -- no leaks are possible
+==1037815== 
+==1037815== For lists of detected and suppressed errors, rerun with: -s
+==1037815== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
